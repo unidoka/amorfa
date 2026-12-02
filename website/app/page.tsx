@@ -11,15 +11,15 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     title: "Open your agent",
-    body: "Claude Code, Cursor, OpenCode. AGENTS.md and .agents/skills are already in the repo — nothing to install.",
+    body: "AI docs and skills are already in the repo - nothing to install.",
   },
   {
     title: "Describe the change",
-    body: "“Add a notes API with tests.” The agent reads the AGENTS.md next to the service it touches.",
+    body: "Write it short and mesurable.",
   },
   {
     title: "Review and ship",
-    body: "Read the diff, run the tests, then docker compose up -d --build.",
+    body: "Read the diff, run the tests, then docker compose up -d --build. Congrats!",
   },
 ];
 
@@ -28,7 +28,7 @@ export default function Home() {
     <Container className="py-16 md:py-24">
       <h1 className="text-display-1 max-w-2xl text-balance">Start here, start now</h1>
 
-      <p className="mt-5 max-w-2xl text-body-3 text-(--on-bg-medium)">
+      <p className="mt-2 max-w-2xl text-body-3 text-(--on-bg-medium)">
         Selected stack and new way to easily document project - that's all for you. Focus on product, not on tech debt.
       </p>
 

@@ -7,22 +7,26 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Monochrome UI: --primary is near-black/near-white so every "primary" surface
+   is neutral. Brand blue survives only in --primary-gradient (the filled CTA),
+   the focus ring, and the logo. */
 :root {
-  --primary: var(--brand-9);
+  --primary: #0a0a0a;
   --primary-gradient: linear-gradient(180deg, var(--brand-8), var(--brand-9));
-  --on-primary: var(--white);
-  --primary-card: var(--brand-0);
-  --on-primary-card: var(--gray-9);
+  --on-primary: #ffffff;
+  --on-brand: #ffffff;
+  --primary-card: #f4f4f4;
+  --on-primary-card: #171717;
 
-  --outline: var(--gray-3);
-  --bg: var(--gray-0);
-  --bg-disabled: var(--gray-3);
-  --on-bg-disabled: var(--gray-6);
-  --card: var(--white);
+  --outline: #e2e2e2;
+  --bg: #fafafa;
+  --bg-disabled: #f4f4f4;
+  --on-bg-disabled: #a3a3a3;
+  --card: #ffffff;
 
-  --on-bg-high: var(--gray-9);
-  --on-bg-medium: var(--gray-7);
-  --on-bg-low: var(--gray-6);
+  --on-bg-high: #0a0a0a;
+  --on-bg-medium: #525252;
+  --on-bg-low: #737373;
 
   --error: var(--red-9);
   --on-error: var(--white);
@@ -39,15 +43,15 @@
   --warning-card: var(--orange-0);
   --on-warning-card: var(--orange-7);
 
-  --primary-glass: color-mix(in srgb, var(--primary), transparent 95%);
-  --on-primary-glass: var(--primary);
+  --primary-glass: color-mix(in srgb, #0a0a0a, transparent 96%);
+  --on-primary-glass: #0a0a0a;
   --card-glass: color-mix(in srgb, var(--card), transparent 95%);
   --outline-primary-glass: conic-gradient(from 180deg at 50% 50%,
-      var(--primary) 0%,
-      color-mix(in srgb, var(--primary), transparent 80%) 25%,
-      var(--primary) 50%,
-      color-mix(in srgb, var(--primary), transparent 80%) 75%,
-      var(--primary) 100%);
+      var(--outline) 0%,
+      color-mix(in srgb, var(--outline), transparent 80%) 25%,
+      var(--outline) 50%,
+      color-mix(in srgb, var(--outline), transparent 80%) 75%,
+      var(--outline) 100%);
   --outline-glass: conic-gradient(from 180deg at 50% 50%,
       var(--outline) 0%,
       color-mix(in srgb, var(--outline), transparent 80%) 25%,
@@ -55,8 +59,8 @@
       color-mix(in srgb, var(--outline), transparent 80%) 75%,
       var(--outline) 100%);
 
-  --state-hover: color-mix(in srgb, #121212, transparent 95%);
-  --state-focus: color-mix(in srgb, #121212, transparent 92%);
+  --state-hover: color-mix(in srgb, #0a0a0a, transparent 94%);
+  --state-focus: color-mix(in srgb, var(--brand-9), transparent 60%);
 
   --g-light: linear-gradient(to top, var(--white) 0%, color-mix(in srgb, var(--white), transparent 100%) 100%);
   --on-g-light: var(--gray-9);
@@ -162,12 +166,11 @@
 
 @theme inline {
   --font-sans: var(--font-sans);
-  --font-sans: var(--font-sans);
-  --color-sidebar-ring: var(--yellow-10);
+  --color-sidebar-ring: var(--primary);
   --color-sidebar-border: var(--outline);
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar: var(--card);
-  --color-ring: var(--primary);
+  --color-ring: var(--brand-9);
   --color-input: var(--outline);
   --color-border: var(--outline);
   --color-destructive: var(--error);
@@ -212,20 +215,21 @@
 
 
 .dark {
-  --primary: var(--brand-9);
+  --primary: #fafafa;
   --primary-gradient: linear-gradient(135deg, var(--brand-8), var(--brand-9));
-  --on-primary: var(--white);
-  --primary-card: var(--brand-3);
-  --on-primary-card: var(--dark-9);
-  --outline: var(--dark-6);
-  --bg: var(--dark-8);
-  --bg-disabled: var(--gray-9);
-  --on-bg-disabled: var(--gray-7);
-  --card: var(--dark-9);
-  --sidebar-accent: var(--dark-7);
-  --on-bg-high: var(--white);
-  --on-bg-medium: var(--dark-1);
-  --on-bg-low: var(--dark-2);
+  --on-primary: #0a0a0a;
+  --on-brand: #ffffff;
+  --primary-card: #1f1f1f;
+  --on-primary-card: #fafafa;
+  --outline: #262626;
+  --bg: #0a0a0a;
+  --bg-disabled: #262626;
+  --on-bg-disabled: #8a8a8a;
+  --card: #121212;
+  --sidebar-accent: #1f1f1f;
+  --on-bg-high: #fafafa;
+  --on-bg-medium: #a3a3a3;
+  --on-bg-low: #737373;
   --error: var(--red-9);
   --on-error: var(--white);
   --error-card: var(--red-2);
@@ -238,8 +242,10 @@
   --on-warning: var(--white);
   --warning-card: var(--orange-0);
   --on-warning-card: var(--orange-9);
-  --state-hover: color-mix(in srgb, #fff, transparent 95%);
-  --state-focus: color-mix(in srgb, #fff, transparent 92%);
+  --primary-glass: color-mix(in srgb, #fafafa, transparent 94%);
+  --on-primary-glass: #fafafa;
+  --state-hover: color-mix(in srgb, #fafafa, transparent 94%);
+  --state-focus: color-mix(in srgb, var(--brand-7), transparent 55%);
 }
 
 @layer base {
@@ -340,49 +346,19 @@
   transform: translateY(0);
 }
 
-/* Fancy Toast Animations & Styling */
-[data-sonner-toast] {
-  --normal-bg: var(--card);
-  --normal-border: var(--outline);
-  --normal-text: var(--on-bg-high);
-}
-
-.dark [data-sonner-toast] {
-  background: rgba(13, 13, 17, 0.8) !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-[data-sonner-toast][data-variant="success"] {
-  border-left: 4px solid #22c55e !important;
-}
-
-[data-sonner-toast][data-variant="error"] {
-  border-left: 4px solid #ef4444 !important;
-}
-
-@layer components {
-
-  /* ponytail: Ensure Sonner toasts adhere to the 1px solid utilitarian border rule */
-  [data-sonner-toast] {
-    border: 1px solid var(--outline) !important;
-    background: var(--card) !important;
-    font-family: var(--font-sans) !important;
-  }
-
-  .dark [data-sonner-toast] {
-    background: var(--dark-9) !important;
-    border-color: var(--dark-6) !important;
-  }
-}
-
+/* Toasts */
 @layer components {
   [data-sonner-toast] {
+    --normal-bg: var(--card);
+    --normal-border: var(--outline);
+    --normal-text: var(--on-bg-high);
     --toast-border-radius: 18px;
     --toast-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.2), 0 0 1px rgba(0, 0, 0, 0.1);
 
     border: 1px solid var(--outline) !important;
     background: var(--card) !important;
     box-shadow: var(--toast-shadow) !important;
+    font-family: var(--font-sans) !important;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s !important;
   }
 
@@ -391,9 +367,12 @@
     opacity: 0.6 !important;
   }
 
-  .dark [data-sonner-toast] {
-    background: #121212 !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
+  [data-sonner-toast][data-variant="success"] {
+    border-left: 4px solid #22c55e !important;
+  }
+
+  [data-sonner-toast][data-variant="error"] {
+    border-left: 4px solid #ef4444 !important;
   }
 
   [data-sonner-toast] [data-icon] {
@@ -403,70 +382,31 @@
     justify-content: center;
   }
 
-  [data-close-button] {
-    top: 50% !important;
-    right: 12px !important;
-    transform: translateY(-50%) !important;
-    opacity: 0.5;
-    transition: opacity 0.2s;
-  }
-
-  [data-close-button]:hover {
-    opacity: 1;
-    background: transparent !important;
-  }
-}
-
-@layer components {
   [data-sonner-toast] [data-close-button] {
+    /* Reset Sonner's default left placement */
     left: auto !important;
     right: 12px !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
-    background: transparent !important;
-    border: none !important;
-    opacity: 0.4;
-    color: var(--on-bg-high) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    transition: opacity 0.2s, background 0.2s !important;
     padding: 4px !important;
     height: 24px !important;
     width: 24px !important;
-  }
-
-  [data-sonner-toast] [data-close-button]:hover {
-    opacity: 1;
-    background: var(--state-hover) !important;
-    border-radius: 6px !important;
-  }
-
-  [data-sonner-toast] [data-content] {
-    padding-right: 32px !important;
-  }
-}
-
-@layer components {
-  [data-sonner-toast] [data-close-button] {
-    /* Reset Sonner's default left/top placement */
-    left: auto !important;
-    right: 12px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     color: var(--on-bg-low) !important;
     opacity: 0.5;
-    transition: opacity 0.2s, color 0.2s;
+    transition: opacity 0.2s, color 0.2s, background 0.2s !important;
   }
 
   [data-sonner-toast] [data-close-button]:hover {
     opacity: 1;
     color: var(--on-bg-high) !important;
     background: var(--state-hover) !important;
+    border-radius: 6px !important;
   }
 
   [data-sonner-toast] [data-content] {

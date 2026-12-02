@@ -1,14 +1,26 @@
-# Dev stack: backend + bot in Docker with hot reload.
-#
-#   website  →  NOT here. Run it on the host:  cd website && npm run dev
-#
-# Usage:
-#   docker compose -f docker-compose.dev.yml up -d
-#   docker compose -f docker-compose.dev.yml logs -f
-#   docker compose -f docker-compose.dev.yml down
-
 name: amorfa-dev
 
 include:
   - backend/docker-compose.dev.yml
   - tg-bot/docker-compose.dev.yml
+
+services:
+  traefik:
+    image: traefik:v3
+    container_name: traefik-dev
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+      - --api.insecure=${TRAEFIK_API_INSECURE:-false}
+    ports:
+      - "127.0.0.1:${DEV_HTTP_PORT:-8080}:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - main-network-dev
+    restart: unless-stopped
+
+networks:
+  main-network-dev:
+    name: main-network-dev

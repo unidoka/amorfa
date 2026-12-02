@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "@radix-ui/react-slot"
 import { cn } from "@/lib/utils"
 export const buttonUnidekaVariants = {
-  filled: "bg-[image:var(--primary-gradient)] text-[var(--on-primary)] cursor-pointer [&_svg]:text-current",
+  filled: "bg-[image:var(--primary-gradient)] text-[var(--on-brand)] cursor-pointer [&_svg]:text-current",
   outlined: "border border-border bg-transparent text-foreground [&_svg]:text-current",
   tonal: "bg-[var(--primary-card)] text-[var(--on-primary-card)] [&_svg]:text-current",
   "tonal-card": "bg-card text-card-foreground border border-border/50 [&_svg]:text-current",
@@ -61,7 +61,7 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
   VariantProps<typeof buttonVariants> {
   asChild?: boolean,
-  ref?: any,
+  ref?: React.Ref<HTMLButtonElement>,
 }
 function Button({
   className,

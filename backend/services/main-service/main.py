@@ -8,12 +8,22 @@ from config.logging import setup_logging
 
 setup_logging()
 
-app = FastAPI(title="Main Service", version="0.1.0", root_path="/api")
+# Off by default so /docs and /openapi.json are never exposed by accident.
+# Dev compose turns them on; prod leaves the website to own /docs.
+docs_enabled = os.getenv("DOCS_ENABLED", "").lower() in {"1", "true", "yes"}
 
-origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
+app = FastAPI(
+    title="Main Service",
+    version="0.1.0",
+    root_path="/api",
+    docs_url="/docs" if docs_enabled else None,
+    redoc_url="/redoc" if docs_enabled else None,
+    openapi_url="/openapi.json" if docs_enabled else None,
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins or ["*"],
+    allow_origins=[o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],

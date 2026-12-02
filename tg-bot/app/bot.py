@@ -2,6 +2,8 @@ import os
 import sys
 import asyncio
 import logging
+from collections.abc import Awaitable, Callable
+from typing import Any
 
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
@@ -17,8 +19,47 @@ log = logging.getLogger("tg-bot")
 
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 
+_raw_allowed_users = os.getenv("TELEGRAM_BOT_ALLOWED_USERS", "").strip()
+ALLOWLIST_ENABLED = bool(_raw_allowed_users)
+
+
+def _parse_allowed_users(raw: str) -> set[int]:
+    allowed: set[int] = set()
+    for part in raw.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        try:
+            allowed.add(int(part))
+        except ValueError:
+            log.warning("Ignoring invalid user id in TELEGRAM_BOT_ALLOWED_USERS")
+    return allowed
+
+
+ALLOWED_USERS = _parse_allowed_users(_raw_allowed_users)
+
+
+def is_allowed(user_id: int | None) -> bool:
+    # A set-but-unparseable allowlist denies everyone rather than falling open.
+    if not ALLOWLIST_ENABLED:
+        return True
+    return user_id is not None and user_id in ALLOWED_USERS
+
+
 bot = Bot(token=TOKEN, default=DefaultBotProperties(parse_mode="HTML"))
 dp = Dispatcher()
+
+
+@dp.message.middleware()
+async def only_allowed(
+    handler: Callable[[types.Message, dict[str, Any]], Awaitable[Any]],
+    event: types.Message,
+    data: dict[str, Any],
+) -> Any:
+    if not is_allowed(event.from_user.id if event.from_user else None):
+        log.warning("Blocked message from a user outside TELEGRAM_BOT_ALLOWED_USERS")
+        return None
+    return await handler(event, data)
 
 
 @dp.message(Command("start"))

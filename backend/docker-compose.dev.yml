@@ -2,16 +2,14 @@ services:
   main-service:
     build:
       context: ./services/main-service
-      dockerfile: Dockerfile
+      args:
+        INSTALL_DEV: "true"
     container_name: main-service-dev
+    command: sh -c "alembic upgrade head && uvicorn main:app --reload --host 0.0.0.0 --port 8000"
     env_file: ../.env
-    environment:
-      - MAIN_DB_HOST=main-db
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
-      # Source is bind-mounted. Uvicorn runs with --reload, so any change
-      # under app/ restarts the worker. Migrations run on container start.
       - ./services/main-service:/app
     depends_on:
       main-db:
@@ -19,6 +17,13 @@ services:
     networks:
       - main-network-dev
     restart: unless-stopped
+    environment:
+      DOCS_ENABLED: "true"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.main-service-dev.loadbalancer.server.port=8000"
+      - "traefik.http.routers.main-service-dev.rule=PathPrefix(`/api`) || PathPrefix(`/docs`) || PathPrefix(`/health`)"
+      - "traefik.http.routers.main-service-dev.entrypoints=web"
 
   main-db:
     image: postgres:15-alpine
@@ -29,8 +34,7 @@ services:
       POSTGRES_PASSWORD: ${MAIN_DB_PASSWORD}
       POSTGRES_DB: ${MAIN_DB_NAME}
     ports:
-      # Exposed on the host so psql / pgAdmin / DBeaver can attach.
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - main_db_dev_data:/var/lib/postgresql/data
     networks:
@@ -45,8 +49,6 @@ services:
 networks:
   main-network-dev:
     name: main-network-dev
-    external: false
-  default:
 
 volumes:
   main_db_dev_data:

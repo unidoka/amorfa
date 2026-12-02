@@ -1,25 +1,29 @@
 services:
   next-js:
     container_name: next-js
-    env_file:
-      - ./.env
+    environment:
+      ADMIN_SECRET_URI: ${ADMIN_SECRET_URI}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
     build:
       context: .
       target: prod
-    profiles:
-      - prod
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL}
+        NEXT_PUBLIC_ROOT_DOMAIN: ${NEXT_PUBLIC_ROOT_DOMAIN}
+        API_INTERNAL_URL: ${API_INTERNAL_URL:-http://main-service:8000}
+    depends_on:
+      - main-service
+    networks:
+      - main-network
+    restart: unless-stopped
     labels:
       - "traefik.enable=true"
       - "traefik.http.services.frontend.loadbalancer.server.port=3000"
-      - "traefik.http.routers.frontend.rule=${DOMAIN}"
+      - "traefik.http.routers.frontend.rule=Host(`${DOMAIN}`)"
       - "traefik.http.routers.frontend.entrypoints=${ENTRYPOINT}"
       - "traefik.http.routers.frontend.tls=${TLS_ENABLED}"
       - "traefik.http.routers.frontend.tls.certresolver=${CERT_RESOLVER}"
-    networks:
-      - main-network
 
 networks:
   main-network:
     name: main-network
-    external: false
-  default:

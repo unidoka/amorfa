@@ -48,3 +48,22 @@ def test_list_order_newest_first(client):
     rows = client.get("/api/v1/notes").json()
     ids = [r["id"] for r in rows]
     assert ids.index(b["id"]) < ids.index(a["id"])
+
+
+def test_list_limit_is_honoured(client):
+    client.post("/api/v1/notes", json={"title": "a"})
+    client.post("/api/v1/notes", json={"title": "b"})
+    assert len(client.get("/api/v1/notes", params={"limit": 1}).json()) == 1
+
+
+def test_list_offset_skips_newest(client):
+    older = client.post("/api/v1/notes", json={"title": "older"}).json()
+    client.post("/api/v1/notes", json={"title": "newer"})
+    page = client.get("/api/v1/notes", params={"limit": 1, "offset": 1}).json()
+    assert page[0]["id"] == older["id"]
+
+
+def test_list_rejects_out_of_range_pagination(client):
+    assert client.get("/api/v1/notes", params={"limit": 0}).status_code == 422
+    assert client.get("/api/v1/notes", params={"limit": 201}).status_code == 422
+    assert client.get("/api/v1/notes", params={"offset": -1}).status_code == 422

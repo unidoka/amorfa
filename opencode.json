@@ -21,14 +21,5 @@
       "resource": "secrets/*",
       "effect": "deny"
     }
-  ],
-  "mcp": {
-    "codebase-memory": {
-      "type": "local",
-      "command": [
-        "/home/agent/.local/bin/codebase-memory-mcp"
-      ],
-      "enabled": true
-    }
-  }
+  ]
 }

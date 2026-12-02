@@ -2,10 +2,10 @@
 
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 import { CheckIcon, InfoIcon, CircleNotchIcon, WarningIcon } from "@phosphor-icons/react";
-import { useTheme } from "@/providers/theme-provider";
+import { useTheme } from "next-themes";
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme } = useTheme();
+  const { theme = "system" } = useTheme();
 
   return (
     <Sonner
@@ -14,7 +14,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       closeButton
       icons={{
         success: <CheckIcon className="size-4 [&>path]:fill-(--success)" />,
-        info: <InfoIcon className="size-4 [&>path]:fill-blue-500" />,
+        info: <InfoIcon className="size-4 [&>path]:fill-(--brand-9)" />,
         warning: <WarningIcon className="size-4 [&>path]:fill-(--warning)" />,
         error: <WarningIcon className="size-4 [&>path]:fill-(--error)" />,
         loading: <CircleNotchIcon className="size-4 animate-spin [&>path]:fill-primary" />,

@@ -13,8 +13,15 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+
 jobs:
+  test:
+    uses: ./.github/workflows/tests.yml
+
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: Execute remote deploy via SSH
@@ -105,7 +112,7 @@ jobs:
               # The build step alone doesn't touch running containers.
               # Docker's layer cache makes a rebuild of an unchanged
               # source directory essentially a no-op.
-              docker compose --profile prod build $BUILD_SERVICES
+              docker compose build $BUILD_SERVICES
             else
               echo "==> No buildable services changed"
             fi
@@ -119,7 +126,7 @@ jobs:
             # so only config-level drift (e.g. a new env var in the
             # compose file) triggers a recreate.
             echo "==> Reconciling compose state"
-            docker compose --profile prod up -d
+            docker compose up -d
 
             # ── 7. Wait for health ──────────────────────────────────
             echo "==> Waiting for services to become healthy"

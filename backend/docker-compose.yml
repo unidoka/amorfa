@@ -2,16 +2,11 @@ services:
   main-service:
     build:
       context: ./services/main-service
-      dockerfile: Dockerfile
+      args:
+        INSTALL_DEV: "false"
     container_name: main-service
-    dns:
-      - 8.8.8.8
-      - 1.1.1.1
     env_file: ../.env
-    environment:
-      - MAIN_DB_HOST=main-db
     volumes:
-      - ./services/main-service:/app
       - ./services/main-service/storage:/app/storage
     depends_on:
       main-db:
@@ -19,10 +14,14 @@ services:
     networks:
       - main-network
     restart: unless-stopped
+    environment:
+      # Prod never serves the OpenAPI UI; the website owns /docs.
+      DOCS_ENABLED: "false"
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.main-service.rule=PathPrefix(`/api`) || PathPrefix(`/docs`) || PathPrefix(`/health`)"
       - "traefik.http.services.main-service.loadbalancer.server.port=8000"
+      - "traefik.http.routers.main-service.rule=PathPrefix(`/api`) || PathPrefix(`/health`)"
+      - "traefik.http.routers.main-service.entrypoints=${ENTRYPOINT}"
 
   main-db:
     image: postgres:15-alpine
@@ -47,10 +46,14 @@ services:
     image: valkey/valkey:7-alpine
     container_name: valkey
     command: valkey-server --requirepass ${CACHE_PASSWORD} --appendonly yes
+    environment:
+      CACHE_PASSWORD: ${CACHE_PASSWORD}
+    volumes:
+      - valkey_data:/data
     networks:
       - main-network
     healthcheck:
-      test: [ "CMD", "valkey-cli", "ping" ]
+      test: ["CMD-SHELL", "valkey-cli -a $$CACHE_PASSWORD ping | grep -q PONG"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -59,8 +62,7 @@ services:
 networks:
   main-network:
     name: main-network
-    external: false
-  default:
 
 volumes:
   main_db_data:
+  valkey_data:
